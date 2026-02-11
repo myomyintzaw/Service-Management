@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -44,5 +45,37 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // Role constants
+    const ROLE_ADMIN = 'admin';
+    const ROLE_USER = 'user';
+
+    /**
+     * Check if user is admin
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    /**
+     * Check if user is regular user
+     */
+    public function isUser(): bool
+    {
+        return $this->role === self::ROLE_USER;
+    }
+
+    /**
+     * Get user role label
+     */
+    public function getRoleLabel(): string
+    {
+        return match($this->role) {
+            self::ROLE_ADMIN => 'Admin',
+            self::ROLE_USER => 'User',
+            default => 'Unknown',
+        };
     }
 }
